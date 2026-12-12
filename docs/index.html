@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Sale más barato reservar pronto las vacaciones?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #ffffff;
+    --texto: #191919;
+    --texto-2: #5c5c5c;
+    --linea: #e3e3e3;
+    --resort: #257de0;
+    --ciudad: #9a9a9a;
+    --cancel: #f47230;
+    --ancho: 760px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-size: 19px;
+    line-height: 1.55;
+  }
+  main { max-width: var(--ancho); margin: 0 auto; padding: 56px 28px 40px; }
+  .antetitulo { font-size: 15px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--texto-2); margin: 0 0 10px; }
+  h1, h2 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+  h1 { font-size: 44px; }
+  h2 { font-size: 28px; margin-top: 64px; margin-bottom: 14px; }
+  .entradilla { font-size: 22px; color: var(--texto-2); margin: 16px 0 0; }
+  p { margin: 0 0 16px; }
+  .paso { font-size: 15px; font-weight: 600; color: var(--resort); margin-top: 64px; margin-bottom: -6px; }
+  .paso + h2 { margin-top: 10px; }
+
+  figure { margin: 30px 0 8px; width: min(1040px, calc(100vw - 56px)); position: relative; left: 50%; transform: translateX(-50%); }
+  .titulo-graf { font-weight: 700; font-size: 18px; margin: 0; }
+  .sub-graf { font-size: 15px; color: var(--texto-2); margin: 2px 0 10px; }
+  .graf { position: relative; width: 100%; }
+  .graf svg { display: block; width: 100%; height: auto; overflow: visible; }
+  figcaption { font-size: 14px; color: var(--texto-2); margin-top: 8px; }
+
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+  .filtros button {
+    font: inherit; font-size: 15px; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid #c9c9c9; background: #fff; color: var(--texto); cursor: pointer;
+  }
+  .filtros button[aria-pressed="true"] { background: var(--texto); border-color: var(--texto); color: #fff; }
+  .filtros button:focus-visible { outline: 2px solid var(--resort); outline-offset: 2px; }
+
+  .eje { font-family: "Source Sans 3", system-ui, sans-serif; }
+  .eje text { font-size: 13px; fill: var(--texto-2); }
+  .eje line, .eje path { stroke: var(--linea); }
+  .rejilla line { stroke: var(--linea); }
+  .valor { font-size: 14px; font-weight: 600; fill: var(--texto); }
+  .etiqueta { font-size: 14px; font-weight: 600; }
+  .nota { font-size: 13px; fill: var(--texto-2); }
+
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 10; opacity: 0;
+    background: #fff; border: 1px solid #d6d6d6; border-radius: 6px;
+    padding: 8px 10px; font-size: 14px; line-height: 1.35; box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    transition: opacity .1s;
+  }
+  .tooltip strong { font-size: 16px; display: block; }
+  .tooltip span { color: var(--texto-2); }
+
+  .conclusion { border-left: 4px solid var(--resort); padding: 4px 0 4px 18px; font-size: 21px; margin: 18px 0 22px; }
+  ul { padding-left: 22px; margin: 0 0 16px; }
+  li { margin-bottom: 8px; }
+  footer { max-width: var(--ancho); margin: 0 auto; padding: 24px 28px 56px; border-top: 1px solid var(--linea); font-size: 14px; color: var(--texto-2); }
+  footer p { margin-bottom: 8px; }
+  footer a { color: inherit; }
+
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 24px; }
+    .entradilla { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="antetitulo">Dos hoteles en Portugal · 2015-2017</p>
+  <h1>¿Sale más barato reservar pronto las vacaciones?</h1>
+  <p class="entradilla">En un resort del Algarve, sí: en verano, quien reserva con más de seis meses paga bastante menos. Pero ese descuento tiene un coste para el hotel, y se ve en las cancelaciones.</p>
+
+  <p class="paso">1 · El contexto</p>
+  <h2>En verano el resort cuesta el triple</h2>
+  <p>Los datos son 119.390 reservas de dos hoteles portugueses, un resort en el Algarve y un hotel de ciudad en Lisboa, con llegadas entre julio de 2015 y agosto de 2017. Para comparar precios de verdad, aquí solo se cuentan las reservas de dos adultos sin niños en el mismo tipo de habitación.</p>
+  <p>En Lisboa el precio apenas cambia durante el año. En cambio, en el Algarve la noche pasa de unos 47 euros en enero a 155 en agosto, así que es en verano donde más importa cuándo se reserva.</p>
+  <figure>
+    <p class="titulo-graf">Precio mediano por noche según el mes de llegada</p>
+    <p class="sub-graf">Euros por habitación · reservas no canceladas de 2 adultos en habitación tipo A</p>
+    <div class="graf" id="g-mensual"></div>
+  </figure>
+
+  <p class="paso">2 · El hallazgo</p>
+  <h2>Reservar con medio año de antelación sale un 24&nbsp;% más barato</h2>
+  <p>Si nos quedamos con las llegadas de julio y agosto al resort, el precio baja a medida que aumenta la antelación. Lo más caro es reservar en el último mes, y a partir de ahí cada tramo es más barato que el anterior.</p>
+  <p>Hay una trampa, eso sí. Muchas reservas tempranas llegan por touroperadores, que pactan precios más bajos con el hotel, y eso por sí solo ya abarata la media. Por eso conviene mirar cada canal por separado: en agencia online y en reserva directa el precio también baja, entre un 23&nbsp;% y un 24&nbsp;%.</p>
+  <figure>
+    <p class="titulo-graf">Precio mediano por noche según la antelación de la reserva</p>
+    <p class="sub-graf">Resort, llegadas en julio y agosto · euros por habitación · días entre la reserva y la llegada</p>
+    <div class="filtros" id="f-precio" role="group" aria-label="Canal de reserva"></div>
+    <div class="graf" id="g-precio"></div>
+    <figcaption>Los tramos con menos de 30 reservas no se muestran.</figcaption>
+  </figure>
+
+  <p class="paso">3 · El giro</p>
+  <h2>Pero quien reserva pronto por internet cancela una de cada dos veces</h2>
+  <p>En las mismas reservas por agencia online, la cancelación sube con la antelación: del 6,5&nbsp;% cuando se reserva la última semana al 56,5&nbsp;% cuando se reserva con más de seis meses. Casi ninguna de estas reservas pide depósito, de modo que cancelar no cuesta nada.</p>
+  <p>Con los touroperadores no pasa lo mismo, ya que cancelan alrededor de un 17&nbsp;% con cualquier antelación, y en la reserva directa no hay una tendencia clara.</p>
+  <figure>
+    <p class="titulo-graf">Porcentaje de reservas canceladas según la antelación</p>
+    <p class="sub-graf">Resort, llegadas en julio y agosto · días entre la reserva y la llegada</p>
+    <div class="filtros" id="f-cancel" role="group" aria-label="Canal de reserva"></div>
+    <div class="graf" id="g-cancel"></div>
+    <figcaption>Los tramos con menos de 30 reservas no se muestran.</figcaption>
+  </figure>
+
+  <p class="paso">4 · La conclusión</p>
+  <h2>Un descuento que el hotel paga en cancelaciones</h2>
+  <p class="conclusion">Para el viajero, reservar el verano con tiempo sale más barato. Para el hotel, el precio bajo de la reserva temprana por internet es una apuesta que pierde una vez de cada dos.</p>
+  <p>Hay que leerlo con cuidado por varias razones:</p>
+  <ul>
+    <li>Son solo dos hoteles y tres temporadas. El descuento aparece en 2015, 2016 y 2017, pero su tamaño cambia de un año a otro.</li>
+    <li>El precio es lo que se acabó pagando por noche, no la tarifa que se veía al reservar.</li>
+    <li>Los datos no dicen si quien cancela vuelve a reservar más tarde, ni en qué hotel.</li>
+  </ul>
+</main>
+<footer>
+  <p>Datos: Antonio, N., de Almeida, A. y Nunes, L. (2019). Hotel booking demand datasets. <em>Data in Brief</em>, 22, 41-49. <a href="https://doi.org/10.1016/j.dib.2018.11.126">https://doi.org/10.1016/j.dib.2018.11.126</a> (CC BY 4.0).</p>
+  <p>Limpieza: la del notebook de la asignatura (sin reservas de 5 o más adultos, niños o bebés, con precio entre 0 y 1.000 euros y al menos una noche y una persona). Quedan 117.395 reservas.</p>
+  <p>Ilias Jaddi Douieb · PEC3 de Visualización de datos · Máster Universitario de Ciencia de Datos (UOC)</p>
+</footer>
+
+<div class="tooltip" id="tooltip" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="datos.js"></script>
+<script>
+const W = 760, H = 380;
+const M = { top: 28, right: 92, bottom: 48, left: 52 };
+const tip = document.getElementById("tooltip");
+const euros = v => Math.round(v) + " €";
+
+function mostrarTip(ev, valor, linea1, linea2) {
+  tip.replaceChildren();
+  const s = document.createElement("strong"); s.textContent = valor; tip.appendChild(s);
+  const a = document.createElement("span"); a.textContent = linea1; tip.appendChild(a);
+  if (linea2) { tip.appendChild(document.createElement("br")); const b = document.createElement("span"); b.textContent = linea2; tip.appendChild(b); }
+  tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY - r.height - 10;
+  if (x + r.width > window.innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y < 8) y = ev.clientY + 16;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function ocultarTip() { tip.style.opacity = 0; }
+window.addEventListener("scroll", ocultarTip, { passive: true });
+
+function lienzo(id) {
+  return d3.select(id).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img");
+}
+
+/* 1. Precio por mes */
+(function () {
+  const meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const nombres = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const series = [
+    { clave: "Resort Hotel", nombre: "Resort (Algarve)", color: "var(--resort)" },
+    { clave: "City Hotel", nombre: "Ciudad (Lisboa)", color: "var(--ciudad)" }
+  ];
+  series.forEach(s => s.datos = DATOS.mensual.filter(d => d.hotel === s.clave).sort((a, b) => a.mes - b.mes));
+
+  const svg = lienzo("#g-mensual").attr("aria-label", "Precio mediano por mes: el resort pasa de 47 euros en enero a 155 en agosto; el hotel de ciudad se mueve entre 79 y 112");
+  const x = d3.scalePoint().domain(d3.range(1, 13)).range([M.left, W - M.right]).padding(0.3);
+  const y = d3.scaleLinear().domain([0, 180]).range([H - M.bottom, M.top]);
+
+  svg.append("g").attr("class", "rejilla").selectAll("line").data(y.ticks(4)).join("line")
+    .attr("x1", M.left).attr("x2", W - M.right).attr("y1", y).attr("y2", y);
+  svg.append("g").attr("class", "eje").attr("transform", `translate(0,${H - M.bottom})`)
+    .call(d3.axisBottom(x).tickFormat(m => meses[m - 1]).tickSize(0).tickPadding(12)).call(g => g.select(".domain").remove());
+  svg.append("g").attr("class", "eje").attr("transform", `translate(${M.left},0)`)
+    .call(d3.axisLeft(y).ticks(4).tickFormat(d => d + " €").tickSize(0).tickPadding(8)).call(g => g.select(".domain").remove());
+
+  const linea = d3.line().x(d => x(d.mes)).y(d => y(d.adr));
+  series.forEach(s => {
+    svg.append("path").datum(s.datos).attr("fill", "none").attr("stroke", s.color).attr("stroke-width", 2.5).attr("d", linea);
+    const u = s.datos[s.datos.length - 1];
+    svg.append("text").attr("class", "etiqueta").attr("x", x(12) + 10).attr("y", y(u.adr) + 5).attr("fill", "var(--texto)").text(s.nombre.split(" ")[0]);
+    svg.append("text").attr("class", "nota").attr("x", x(12) + 10).attr("y", y(u.adr) + 21).text(s.nombre.split(" ")[1]);
+  });
+  const ago = series[0].datos.find(d => d.mes === 8);
+  svg.append("circle").attr("cx", x(8)).attr("cy", y(ago.adr)).attr("r", 5).attr("fill", "var(--resort)").attr("stroke", "#fff").attr("stroke-width", 2);
+  svg.append("text").attr("class", "valor").attr("x", x(8)).attr("y", y(ago.adr) - 12).attr("text-anchor", "middle").text(euros(ago.adr));
+  const ene = series[0].datos.find(d => d.mes === 1);
+  svg.append("text").attr("class", "valor").attr("x", x(1)).attr("y", y(ene.adr) + 22).attr("text-anchor", "middle").text(euros(ene.adr));
+
+  const guia = svg.append("line").attr("y1", M.top).attr("y2", H - M.bottom).attr("stroke", "#bdbdbd").attr("opacity", 0);
+  const puntos = series.map(s => svg.append("circle").attr("r", 4.5).attr("fill", s.color).attr("stroke", "#fff").attr("stroke-width", 2).attr("opacity", 0));
+  svg.append("rect").attr("x", M.left).attr("y", M.top).attr("width", W - M.left - M.right).attr("height", H - M.top - M.bottom)
+    .attr("fill", "transparent")
+    .on("pointermove", function (ev) {
+      const [px] = d3.pointer(ev, this);
+      const mes = x.domain().reduce((a, b) => Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a);
+      guia.attr("x1", x(mes)).attr("x2", x(mes)).attr("opacity", 1);
+      const r = series[0].datos.find(d => d.mes === mes), c = series[1].datos.find(d => d.mes === mes);
+      puntos[0].attr("cx", x(mes)).attr("cy", y(r.adr)).attr("opacity", 1);
+      puntos[1].attr("cx", x(mes)).attr("cy", y(c.adr)).attr("opacity", 1);
+      mostrarTip(ev, nombres[mes - 1], `Resort: ${euros(r.adr)} (${r.n} reservas)`, `Ciudad: ${euros(c.adr)} (${c.n} reservas)`);
+    })
+    .on("pointerleave", () => { guia.attr("opacity", 0); puntos.forEach(p => p.attr("opacity", 0)); ocultarTip(); });
+})();
+
+/* 2 y 3. Barras por antelación con filtro de canal */
+function barras(idGraf, idFiltro, campo, nCampo, color, formato, maxY, texto, anotar) {
+  const canales = Object.keys(DATOS.antelacion);
+  let canal = "Agencia online";
+  const svg = lienzo(idGraf);
+  const x = d3.scaleBand().domain(DATOS.antelacion["Todos"].map(d => d.tramo)).range([M.left, W - M.right + 40]).padding(0.32);
+  const y = d3.scaleLinear().domain([0, maxY]).range([H - M.bottom, M.top]);
+
+  svg.append("g").attr("class", "rejilla").selectAll("line").data(y.ticks(4)).join("line")
+    .attr("x1", M.left).attr("x2", W - M.right + 40).attr("y1", y).attr("y2", y);
+  svg.append("g").attr("class", "eje").attr("transform", `translate(0,${H - M.bottom})`)
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(12)).call(g => g.select(".domain").remove());
+  svg.append("text").attr("class", "nota").attr("x", W - M.right + 40).attr("y", H - 6).attr("text-anchor", "end").text("días de antelación →");
+  svg.append("g").attr("class", "eje").attr("transform", `translate(${M.left},0)`)
+    .call(d3.axisLeft(y).ticks(4).tickFormat(formato).tickSize(0).tickPadding(8)).call(g => g.select(".domain").remove());
+  svg.append("line").attr("x1", M.left).attr("x2", W - M.right + 40).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#9a9a9a");
+
+  const capaBarras = svg.append("g"), capaValores = svg.append("g"), capaNota = svg.append("g");
+
+  const filtro = d3.select(idFiltro);
+  canales.forEach(c => filtro.append("button").attr("type", "button").text(c)
+    .attr("aria-pressed", c === canal).on("click", () => { canal = c; pintar(); }));
+
+  function pintar() {
+    filtro.selectAll("button").attr("aria-pressed", function () { return this.textContent === canal; });
+    const datos = DATOS.antelacion[canal].map(d => ({ ...d, valido: d[nCampo] >= 30 }));
+    const alto = d => d.valido ? y(0) - y(d[campo]) : 0;
+    const t = svg.transition().duration(450);
+
+    capaBarras.selectAll("path").data(datos, d => d.tramo).join("path")
+      .attr("fill", color)
+      .on("pointermove", (ev, d) => d.valido && mostrarTip(ev, formato(d[campo]), `${d.tramo} días`, texto(d)))
+      .on("pointerleave", ocultarTip)
+      .transition(t).attr("d", d => barra(x(d.tramo), y(0), x.bandwidth(), alto(d)));
+
+    capaValores.selectAll("text").data(datos, d => d.tramo).join("text")
+      .attr("class", d => d.valido ? "valor" : "nota").attr("text-anchor", "middle")
+      .attr("x", d => x(d.tramo) + x.bandwidth() / 2)
+      .text(d => d.valido ? formato(d[campo]) : "pocos datos")
+      .transition(t).attr("y", d => d.valido ? y(d[campo]) - 8 : y(0) - 8);
+
+    capaNota.selectAll("*").remove();
+    if (anotar) anotar(capaNota, datos, x, y);
+  }
+  pintar();
+}
+
+function barra(x0, base, ancho, alto) {
+  const r = Math.min(4, alto, ancho / 2);
+  if (alto <= 0) return `M${x0},${base}h${ancho}v0h${-ancho}Z`;
+  return `M${x0},${base}V${base - alto + r}Q${x0},${base - alto} ${x0 + r},${base - alto}H${x0 + ancho - r}Q${x0 + ancho},${base - alto} ${x0 + ancho},${base - alto + r}V${base}Z`;
+}
+
+barras("#g-precio", "#f-precio", "precio", "n_precio", "var(--resort)", euros, 220,
+  d => `${d.n_precio} reservas no canceladas`,
+  (g, datos, x, y) => {
+    const a = datos.find(d => d.tramo === "8-30"), b = datos.find(d => d.tramo === "Más de 180");
+    if (!a.valido || !b.valido) return;
+    const dif = Math.round(100 * (b.precio - a.precio) / a.precio);
+    const xa = x(a.tramo) + x.bandwidth() / 2, xb = x(b.tramo) + x.bandwidth() / 2, ya = y(a.precio) - 34;
+    g.append("path").attr("d", `M${xa},${ya + 8}V${ya}H${xb}V${y(b.precio) - 30}`).attr("fill", "none").attr("stroke", "#9a9a9a");
+    g.append("text").attr("class", "etiqueta").attr("x", (xa + xb) / 2).attr("y", ya - 8).attr("text-anchor", "middle")
+      .attr("fill", "var(--texto)").text(`${String(dif).replace("-", "−")} % entre reservar en el último mes y con más de 6 meses`);
+  });
+
+barras("#g-cancel", "#f-cancel", "cancel", "n_cancel", "var(--cancel)", v => String(v).replace(".", ",") + " %", 70,
+  d => `${d.n_cancel} reservas en total`, null);
+</script>
+</body>
+</html>
