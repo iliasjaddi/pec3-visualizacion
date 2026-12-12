@@ -87,58 +87,58 @@
 </head>
 <body>
 <main>
-  <p class="antetitulo">Dos hoteles en Portugal · 2015-2017</p>
+  <p class="antetitulo">Dos hoteles en Portugal, 2015-2017</p>
   <h1>¿Sale más barato reservar pronto las vacaciones?</h1>
   <p class="entradilla">Sí, en verano quien reserva con más de seis meses de antelación paga bastante menos. Pero ese descuento lo acaba pagando el hotel, y se ve en las cancelaciones.</p>
 
-  <p class="paso">1 · El contexto</p>
+  <p class="paso">1. El contexto</p>
   <h2>En agosto el resort cuesta el triple que en enero</h2>
   <p>Los datos son 119.390 reservas de dos hoteles de Portugal, un resort en el Algarve y un hotel en Lisboa, con llegadas entre julio de 2015 y agosto de 2017. Para que los precios se puedan comparar, solo he contado las reservas de dos adultos sin niños en el mismo tipo de habitación.</p>
   <p>Mientras que en Lisboa el precio cambia poco a lo largo del año, en el Algarve la noche pasa de unos 47 euros en enero a 155 en agosto. Por eso me he centrado en el verano del resort, que es cuando más se nota el momento en que reservas.</p>
   <figure>
     <p class="titulo-graf">Precio mediano por noche según el mes de llegada</p>
-    <p class="sub-graf">Euros por habitación · reservas no canceladas de 2 adultos en habitación tipo A</p>
+    <p class="sub-graf">Euros por habitación. Reservas no canceladas de dos adultos en habitación tipo A.</p>
     <div class="graf" id="g-mensual"></div>
   </figure>
 
-  <p class="paso">2 · El hallazgo</p>
+  <p class="paso">2. El hallazgo</p>
   <h2>Reservando con medio año de antelación se paga un 24&nbsp;% menos</h2>
   <p>En las llegadas de julio y agosto al resort, cuanto antes se reserva, menos se paga. El precio más alto es el de quien reserva en el último mes, y a partir de ahí va bajando tramo a tramo.</p>
   <p>Ahora bien, muchas de las reservas hechas con meses de antelación vienen de touroperadores, que tienen precios pactados con el hotel, y eso ya baja la media por sí solo. Para descartarlo he separado las reservas por canal, y tanto en agencia online como en reserva directa el precio sigue bajando, entre un 23&nbsp;% y un 24&nbsp;%.</p>
   <figure>
     <p class="titulo-graf">Precio mediano por noche según la antelación de la reserva</p>
-    <p class="sub-graf">Resort, llegadas en julio y agosto · euros por habitación · días entre la reserva y la llegada</p>
+    <p class="sub-graf">Resort, llegadas en julio y agosto. Euros por habitación según los días que pasan entre la reserva y la llegada.</p>
     <div class="filtros" id="f-precio" role="group" aria-label="Canal de reserva"></div>
     <div class="graf" id="g-precio"></div>
     <figcaption>Los tramos con menos de 30 reservas no se muestran.</figcaption>
   </figure>
 
-  <p class="paso">3 · El giro</p>
+  <p class="paso">3. El giro</p>
   <h2>Pero quien reserva pronto por internet cancela la mitad de las veces</h2>
   <p>En esas mismas reservas por agencia online, la cancelación también sube con la antelación. De las que se hacen la última semana se cancela el 6,5&nbsp;%, y de las que se hacen con más de seis meses, el 56,5&nbsp;%. Además, casi ninguna pide depósito, así que cancelar sale gratis.</p>
   <p>Con los touroperadores esto no pasa, ya que cancelan en torno al 17&nbsp;% reserven cuando reserven, y en la reserva directa no se ve una tendencia clara.</p>
   <figure>
     <p class="titulo-graf">Porcentaje de reservas canceladas según la antelación</p>
-    <p class="sub-graf">Resort, llegadas en julio y agosto · días entre la reserva y la llegada</p>
+    <p class="sub-graf">Resort, llegadas en julio y agosto, según los días que pasan entre la reserva y la llegada.</p>
     <div class="filtros" id="f-cancel" role="group" aria-label="Canal de reserva"></div>
     <div class="graf" id="g-cancel"></div>
     <figcaption>Los tramos con menos de 30 reservas no se muestran.</figcaption>
   </figure>
 
-  <p class="paso">4 · La conclusión</p>
+  <p class="paso">4. La conclusión</p>
   <h2>Entonces, ¿compensa reservar pronto?</h2>
   <p class="conclusion">Para el viajero, reservar el verano con tiempo sale más barato, pero para el hotel es una apuesta que pierde una de cada dos veces.</p>
   <p>Aun así, hay algunas cosas a tener en cuenta antes de sacar conclusiones:</p>
   <ul>
-    <li>Son solo dos hoteles y tres temporadas. El descuento aparece en 2015, 2016 y 2017, aunque no siempre es igual de grande.</li>
-    <li>El precio es lo que se pagó al final por noche, que no tiene por qué coincidir con la tarifa que se veía al reservar.</li>
-    <li>Los datos no dicen si quien cancela vuelve a reservar más tarde, ni dónde.</li>
+    <li>Los datos son de solo dos hoteles y tres temporadas. El descuento aparece en 2015, 2016 y 2017, aunque no siempre es igual de grande.</li>
+    <li>El precio de los datos es lo que el cliente pagó al final por noche. La tarifa que vio al reservar pudo ser distinta.</li>
+    <li>No hay datos sobre lo que hace el cliente después de cancelar, por ejemplo si vuelve a reservar más tarde.</li>
   </ul>
 </main>
 <footer>
   <p>Datos: Antonio, N., de Almeida, A. y Nunes, L. (2019). Hotel booking demand datasets. <em>Data in Brief</em>, 22, 41-49. <a href="https://doi.org/10.1016/j.dib.2018.11.126">https://doi.org/10.1016/j.dib.2018.11.126</a> (CC BY 4.0).</p>
   <p>Limpieza: la del notebook de la asignatura (sin reservas de 5 o más adultos, niños o bebés, con precio entre 0 y 1.000 euros y al menos una noche y una persona). Quedan 117.395 reservas.</p>
-  <p>Ilias Jaddi Douieb · PEC3 de Visualización de datos · Máster Universitario de Ciencia de Datos (UOC)</p>
+  <p>Ilias Jaddi Douieb. PEC3 de Visualización de datos, Máster Universitario de Ciencia de Datos (UOC).</p>
 </footer>
 
 <div class="tooltip" id="tooltip" role="status"></div>
